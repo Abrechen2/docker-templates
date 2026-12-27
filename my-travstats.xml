@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/198320-support-travstats-self-hosted-flight-tracker/</Support>
   <Project>https://github.com/Abrechen2/TravStats</Project>
-  <Overview>Self-hosted travel logbook for flights, cruises, stays, rail and more, on your own server. For a household or a small group (1–10 users). It is a logbook, not a flight tracker.
+  <Overview>Self-hosted travel logbook for flights, cruises, stays, rail and more, on your own server. For a household or a small group. It is a logbook, not a flight tracker.
 
 - One logbook for flights, cruises, stays, rail, bus, ferries, rental cars, road trips and places, with documents, costs and photos
 - Import from boarding passes (QR, PDF417, OCR), booking mails, PDFs and spreadsheets, always as a proposal you confirm
