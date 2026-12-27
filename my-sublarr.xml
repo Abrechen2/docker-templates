@@ -13,11 +13,11 @@
 
 **What it does:**
 
-- Searches 21 subtitle providers in parallel (AnimeTosho, Jimaku, OpenSubtitles, SubDL, Subscene, Subf2m, Subsource, SubsDump, Addic7ed, BetaSeries, Titlovi, Titrari, TVSubtitles, Gestdown, Kitsunekko, Napisy24, Podnapisi, YIFY, Zimuku, LegendasDivX, TurkceAltyazi) plus embedded subtitle extraction.
-- ASS-first scoring with format, dialect, sync-quality and uploader-trust weighting; smart de-duplication; per-provider circuit breakers.
+- Searches more than 15 subtitle providers in parallel (among them AnimeTosho, Jimaku, OpenSubtitles, SubDL, Podnapisi and Addic7ed) plus embedded subtitle extraction.
+- ASS-first scoring with format, sync-quality and uploader-trust weighting; smart de-duplication; per-provider circuit breakers.
 - Sonarr/Radarr webhook integration (multi-instance), Jellyfin/Emby/Plex/Kodi library refresh, AniDB absolute-episode-order handling.
 - Standalone mode (no *arr required): watches a folder and reads .nfo metadata.
-- Subtitle toolbox: Aegisub-class waveform editor, ffsubsync/alass sync, format conversion, an 18-step post-processing pipeline, batch OCR and Whisper fallback.
+- Subtitle toolbox: waveform editor, ffsubsync/alass sync, format conversion, a post-processing pipeline and Whisper fallback.
 - Optional LLM translation (Ollama / DeepL / Google / LibreTranslate / OpenAI-compatible) — experimental; quality varies.
 
 **Setup:**
@@ -32,7 +32,9 @@ Map the **Media Path** to the same library root your Sonarr/Radarr/Jellyfin see,
 
 **Optional translation (experimental):** install the Ollama Community App and pull a general model (e.g. `qwen2.5:14b-instruct`), then point Sublarr at it under Settings → Translation in the web UI (e.g. `http://host.docker.internal:11434`). Disabled by default.
 
-**Full documentation:** https://sublarr.de/docs/ · **Source:** https://github.com/Abrechen2/sublarr</Overview>
+**Full documentation:** https://sublarr.de/docs/ · **Source:** https://github.com/Abrechen2/sublarr
+
+A project by abrechen2: https://www.abrechen2.de/en/</Overview>
   <Category>MediaApp:Video Downloaders: Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:5765]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Abrechen2/docker-templates/main/my-sublarr.xml</TemplateURL>
