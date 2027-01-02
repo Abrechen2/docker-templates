@@ -18,14 +18,13 @@
 
 **Requirements:**
 
-TravStats needs a PostgreSQL 15 database with the PostGIS extension. Install the companion template **travstats-db** (same repo) first — it is pre-configured with database, user and published port so only the password needs filling in. TravStats reaches the database through the Unraid host via `host.docker.internal:5432`, so no custom Docker network is required — both containers just sit on the default `bridge` and talk through the host.
+TravStats needs PostgreSQL 15 with PostGIS. Install **travstats-db** first. For a new database, generate a strong URL-safe password with `openssl rand -hex 32` and set it as `POSTGRES_PASSWORD` in travstats-db. For an existing installation, keep your current database password and `DATABASE_URL`.
 
-If you bring your own PostGIS container instead, publish its port on the Unraid host — the default `bridge` has no DNS, so TravStats cannot reach it by container name — and use:
+For a new installation with travstats-db, copy this example into `DATABASE_URL` and replace `PASSWORD` with your database password.
 
-- Database name: `flights`
-- Username: `flights`
-- Password: *(strong — generate with `openssl rand -base64 32`)*
-- Published host port: `5432` (or adjust the port in DATABASE_URL below)
+`postgresql://flights:PASSWORD@host.docker.internal:5432/flights`
+
+TravStats connects through the Unraid host, so no custom Docker network is required. If you use your own PostGIS container, publish its port on the host and adjust the user, password, port and database name in the URL. Percent-encode any reserved characters in the password only when inserting it into the URL.
 
 Optional: install the [Ollama Community App](https://unraid.net/community/apps?q=ollama) and pull `gemma3:12b` (~8 GB) for local AI parsing of flight confirmation emails. Keep its port `11434` published on the host, then point TravStats at `http://host.docker.internal:11434` in the server settings after login (no ENV variable needed).
 
@@ -33,7 +32,7 @@ After first start, open http://[IP]:[PORT:80]/setup — the first-run wizard cap
 
 The JWT secret and encryption key are auto-generated on first boot and persisted inside the Application Data mount (`/mnt/user/appdata/travstats/secrets/`) — single volume, survives container updates.
 
-**Troubleshooting — setup page shows "Error querying the database":** the `travstats-db` data directory was left with the wrong UID (classic Unraid bind-mount issue). Fix: stop both containers, `rm -rf /mnt/user/appdata/travstats-db/pgdata`, start `travstats-db`, then start TravStats. Full guide is in the travstats-db template Overview.
+**Troubleshooting — setup page shows "Error querying the database":** Check both container logs and compare `DATABASE_URL` with the database credentials, name and published port. For permission errors, see the travstats-db template. Leave the data directory intact and verify a current backup before making changes.
 
 Save the recovery key the app shows you: without it no backup can be read after the server is lost.
 
@@ -56,7 +55,7 @@ A project by abrechen2: https://www.abrechen2.de/en/</Overview>
 
   <Config Name="Application Data" Target="/app/data" Default="/mnt/user/appdata/travstats" Mode="rw" Description="Persistent app data — holds the airport database, user uploads, backups, LLM training artefacts, and the auto-generated JWT secret + encryption key. Single volume; nothing else needs to be mounted." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/travstats</Config>
 
-  <Config Name="Database URL" Target="DATABASE_URL" Default="postgresql://flights:CHANGEME@host.docker.internal:5432/flights" Mode="" Description="PostgreSQL connection string. Replace the CHANGEME part with the password you set on the travstats-db container — everything else stays as-is. Uses host.docker.internal so TravStats reaches the DB through the Unraid host rather than needing a custom Docker network. If your PostgreSQL listens on a different host port, adjust the :5432 here to match. Format: postgresql://USER:PASSWORD@host.docker.internal:HOST-PORT/DB-NAME." Type="Variable" Display="always" Required="true" Mask="false">postgresql://flights:CHANGEME@host.docker.internal:5432/flights</Config>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="For travstats-db, enter postgresql://flights:PASSWORD@host.docker.internal:5432/flights and replace PASSWORD with the database password. Adjust the host port if needed. Keep your existing URL on upgrades." Type="Variable" Display="always" Required="true" Mask="true"/>
 
   <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Container timezone. Keep UTC (recommended)." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
 </Container>
